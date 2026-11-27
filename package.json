@@ -1,0 +1,33 @@
+{
+  "name": "hireflow-ats",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:local": "node infra/local-postgres.mjs",
+    "db:generate": "npx prisma generate --schema=prisma/schema.prisma",
+    "db:migrate": "npx prisma migrate dev --schema=prisma/schema.prisma",
+    "db:migrate:deploy": "npx prisma migrate deploy --schema=prisma/schema.prisma",
+    "db:seed": "npx tsx prisma/seed.ts",
+    "bootstrap:admin": "npx tsx prisma/bootstrap-admin.ts",
+    "dev:api": "npm --workspace=@hireflow/api run dev",
+    "dev:web": "npm --workspace=@hireflow/web run dev",
+    "dev:worker": "npm --workspace=@hireflow/worker run dev",
+    "build": "npm --workspace=@hireflow/contracts run build && npm --workspace=@hireflow/api run build && npm --workspace=@hireflow/web run build && npm --workspace=@hireflow/worker run build",
+    "typecheck": "npm --workspace=@hireflow/contracts run typecheck && npm --workspace=@hireflow/api run typecheck && npm --workspace=@hireflow/web run typecheck && npm --workspace=@hireflow/worker run typecheck",
+    "test:api": "npm --workspace=@hireflow/api run test",
+    "test:e2e": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "dotenv": "^16.4.7",
+    "embedded-postgres": "^17.9.0-beta.17",
+    "prisma": "^6.19.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
